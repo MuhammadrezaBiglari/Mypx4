@@ -1,0 +1,50 @@
+# Graphify ignore for Mypx4 (PX4 v1.18.0) - gitignore-style patterns
+# Goal: keep only firmware code relevant to Pixhawk 6C driver work.
+
+# --- documentation, translations, images (docs/ is ~340 MB, mostly md + png) ---
+docs/
+*.md
+!README.md
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.pdf
+
+# --- test data, tools, CI, editor and misc ---
+test_data/
+Tools/
+validation/
+launch/
+posix-configs/
+.github/
+.vscode/
+.claude/
+.clang-tidy
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+
+# --- binaries / linker scripts / build outputs ---
+*.bin
+*.ld
+*.prototype
+*.o
+*.a
+*.elf
+*.px4
+build/
+
+# --- all other boards: keep only boards/px4/fmu-v6c ---
+boards/*
+!boards/px4/
+boards/px4/*
+!boards/px4/fmu-v6c/
+
+# --- not needed for flight-controller driver work ---
+src/examples/
+src/modules/simulation/
+platforms/qurt/
+platforms/posix/
+platforms/ros2/
+test/
